@@ -1,0 +1,7 @@
+Application React Native dans le navigateur (Brave, http://localhost:8081) :
+  Fraude probable - Probabilite : 0.6738 - modele 1.0.0 - ref. 632a5ec1
+
+Terminal 1 (journal de l'API) :
+INFO:     127.0.0.1:61662 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+2026-12-11 09:58:46,479 INFO prediction id=632a5ec1 version=1.0.0 proba=0.6738 duree_ms=175.1
+INFO:     127.0.0.1:61674 - "OPTIONS /v1/predict HTTP/1.1" 200 OK

@@ -1,0 +1,13 @@
+﻿..\.venv\Scripts\python.exe : INFO:     Started server process [15168]
+Au caractère Ligne:1 : 354
++ ... s\tp10-api; ..\.venv\Scripts\python.exe -m uvicorn fastapi_app:app -- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO:     Started server process [15168]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8010 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56303 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56318 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56326 - "POST /predict HTTP/1.1" 422 Unprocessable Entity

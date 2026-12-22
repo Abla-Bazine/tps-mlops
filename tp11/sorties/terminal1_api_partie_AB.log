@@ -1,0 +1,26 @@
+﻿..\..\.venv\Scripts\python.exe : INFO:     Loading environment from '.env'
+Au caractère Ligne:1 : 361
++ ... projet\api; ..\..\.venv\Scripts\python.exe -m uvicorn api.main:app -- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO:     Loadi...ent from '.env':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-12-11 09:40:47,773 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082']
+INFO:     Started server process [1480]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8010 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55940 - "GET /health HTTP/1.1" 200 OK
+2026-12-11 09:44:34,892 INFO prediction id=e0b34afc version=1.0.0 proba=0.6738 duree_ms=182.9
+INFO:     127.0.0.1:55942 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55944 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55945 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55946 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+INFO:     10.22.58.111:55953 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55955 - "GET /openapi.json HTTP/1.1" 200 OK
+2026-12-11 09:47:23,175 INFO prediction id=84e4285f version=1.0.0 proba=0.6738 duree_ms=31.4
+INFO:     127.0.0.1:60081 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-11 09:47:23,305 INFO prediction id=9c7d909e version=1.0.0 proba=0.0000 duree_ms=58.7
+INFO:     127.0.0.1:60083 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-11 09:47:23,362 INFO prediction id=489d95d9 version=1.0.0 proba=1.0000 duree_ms=31.5
+INFO:     127.0.0.1:60084 - "POST /v1/predict HTTP/1.1" 200 OK

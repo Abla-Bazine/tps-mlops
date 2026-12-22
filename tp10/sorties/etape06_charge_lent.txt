@@ -1,0 +1,4 @@
+> python tests/charge.py http://127.0.0.1:8010/v1/predict 200 1   (modele charge une fois)
+200 requetes, 1 clients : 7 req/s, mediane 124.9 ms, p95 253.9 ms
+> python tests/charge.py http://127.0.0.1:8001/v1/predict 200 1   (modele recharge a chaque appel)
+200 requetes, 1 clients : 2 req/s, mediane 481.6 ms, p95 720.2 ms

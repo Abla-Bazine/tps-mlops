@@ -1,0 +1,25 @@
+### Etape 7 - trois experimentations sans commit Git
+$ dvc exp run -S entrainement.n_estimators=300 -S entrainement.max_depth=8
+evaluation : {'f1': 0.8594, 'precision': 0.9016, 'recall': 0.8209}
+Ran experiment(s): wedgy-jota
+$ dvc exp run -S entrainement.n_estimators=300 -S entrainement.max_depth=16
+evaluation : {'f1': 0.8626, 'precision': 0.8828, 'recall': 0.8433}
+Ran experiment(s): sewed-taal
+$ dvc exp run -S entrainement.n_estimators=600 -S entrainement.max_depth=20
+Ran experiment(s): other-code
+
+$ dvc exp show --only-changed --drop "Created|models.*" --no-pager
+ ───────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+  Experiment                     f1   precision   recall   entrainement.n_estimators   entrainement.max_depth   …  
+ ───────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+  workspace                  0.8593       0.876   0.8433   600                         20                       …  
+  master                     0.8593       0.876   0.8433   600                         20                       …  
+  ├── f1bf8e0 [other-code]   0.8593       0.876   0.8433   600                         20                       …  
+  ├── c790164 [sewed-taal]   0.8626      0.8828   0.8433   300                         16                       …  
+  └── ac12e52 [wedgy-jota]   0.8594      0.9016   0.8209   300                         8                        …  
+ ───────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+
+$ git log --oneline | head -3   (aucun commit cree par les experimentations)
+a26e6f868 TP 10 : API REST du modele, tests, mesures et securite
+a4ca074be TP 7, 8 et 9 : livrables, resultats mesures, workflow Orange et deploiement Kubernetes
+fa4886197 pipeline DVC complet

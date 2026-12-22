@@ -1,0 +1,12 @@
+> docker build -t fraude-api:tp11 .
+#12 naming to docker.io/library/fraude-api:tp11
+#12 naming to docker.io/library/fraude-api:tp11 0.0s done
+#12 unpacking to docker.io/library/fraude-api:tp11
+#12 unpacking to docker.io/library/fraude-api:tp11 0.9s done
+> docker run -d --name fraude-tp11 -p 8010:8000 --env-file .env fraude-api:tp11
+b2c4d09a25d1
+> docker ps --format "{{.Names}} {{.Status}} {{.Ports}}"
+fraude-tp11  Up 11 seconds  0.0.0.0:8010->8000/tcp, [::]:8010->8000/tcp
+> python appel.py POST http://127.0.0.1:8010/v1/predict --cle cle-app-mobile-tp11
+200 OK
+{"fraude":true,"probabilite":0.6738,"version_modele":"1.0.0","id_requete":"44f78d82"}

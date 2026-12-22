@@ -1,0 +1,32 @@
+# Environnements et caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets : jamais dans le depot (voir les fichiers .env.example ou les README de chaque TP)
+.env
+*.key
+*.pem
+
+# Sorties regenerables par "dvc repro" (TP 4)
+/data/prepare/
+/models/model.pkl
+
+# Artefacts MLflow volumineux (les executions restent decrites dans mlflow.db)
+/mlartifacts/
+/mlruns/
+
+# Bases locales et dependances regenerables
+db.sqlite3
+node_modules/
+.expo/
+.dart_tool/
+.idea/
+build/
+local.properties
+
+# Cache DVC
+/.dvc/cache/
+/.dvc/tmp/

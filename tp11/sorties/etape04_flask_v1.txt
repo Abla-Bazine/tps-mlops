@@ -1,0 +1,4 @@
+Site Flask version 1 (seule verification : est-ce un nombre ?)
+(1800, 30, 4, nuit=1) -> HTTP 200 : Fraude probable : probabilite 0.6738
+(-5, 30, 4, nuit=1) -> HTTP 200 : Transaction normale : probabilite 0.0011
+(abc, 30, 4, nuit=1) -> HTTP 200 : Tous les champs doivent etre des nombres.

@@ -1,0 +1,4 @@
+stratify=non : fraudes dans le test = 134 / 1250 ; F1 = 0.8636
+stratify=oui : fraudes dans le test = 142 / 1250 ; F1 = 0.7849
+validation croisee 5 plis, meme modele : F1 par pli = [0.8533 0.8019 0.8451 0.8178 0.7879] ; moyenne 0.8212 ; ecart-type 0.0249
+poids d une seule fraude dans le F1 du test : environ 0.0071

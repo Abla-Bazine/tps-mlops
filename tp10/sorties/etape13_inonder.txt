@@ -1,0 +1,10 @@
+> python attaques/inonder.py http://127.0.0.1:8001/v1/predict admin 100
+100 requetes en 7.0 s
+  HTTP 200 : 100
+> python attaques/inonder.py https://127.0.0.1:8443/v1/predict $CLE 100
+100 requetes en 4.2 s
+  HTTP 200 : 53
+  HTTP 429 : 47
+> python appel.py POST https://127.0.0.1:8443/v1/predict --cle $CLE
+429 Too Many Requests
+{"detail":"trop de requetes, reessayez dans une minute"}

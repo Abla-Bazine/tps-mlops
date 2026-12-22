@@ -1,0 +1,19 @@
+﻿Site Django (appelle l'API, garde l'historique)
+(1800, 30, 4, nuit) -> HTTP 200 : Fraude probable : probabilite 0,6738 - modele 1.0.0, reference 84e4285f
+(-5, 30, 4, nuit) -> HTTP 200 : Assurez-vous que cette valeur est supérieure ou égale à 0.01.
+(250, 84, 1, jour) -> HTTP 200 : Transaction normale : probabilite 0,0 - modele 1.0.0, reference 9c7d909e
+(12000, 2, 15, nuit) -> HTTP 200 : Fraude probable : probabilite 1,0 - modele 1.0.0, reference 489d95d9
+
+Terminal 1 (journal de l'API) :
+2026-12-11 09:47:23,175 INFO prediction id=84e4285f version=1.0.0 proba=0.6738 duree_ms=31.4
+2026-12-11 09:47:23,305 INFO prediction id=9c7d909e version=1.0.0 proba=0.0000 duree_ms=58.7
+2026-12-11 09:47:23,362 INFO prediction id=489d95d9 version=1.0.0 proba=1.0000 duree_ms=31.5
+
+API arretee (Ctrl+C dans le terminal 1) :
+(1800, 30, 4, nuit) -> HTTP 200 : Service de prediction indisponible, reessayez plus tard.
+
+Administration, liste des verifications (base db.sqlite3) :
+DATE                  MONTANT  ANC.  FREQ  NUIT   PROBA  FRAUDE  ID REQUETE
+11/12/2026 08:47:23   12000.0     2    15   oui  1.0000     oui  489d95d9
+11/12/2026 08:47:23     250.0    84     1   non  0.0000     non  9c7d909e
+11/12/2026 08:47:23    1800.0    30     4   oui  0.6738     oui  84e4285f

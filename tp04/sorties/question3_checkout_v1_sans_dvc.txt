@@ -1,0 +1,20 @@
+### Question 3 - git checkout v1 sans dvc checkout
+$ git checkout v1 -- data/transactions.csv.dvc
+$ grep md5 data/transactions.csv.dvc   (ce que Git annonce)
+- md5: cf9f6f86c141e7df32c61715c493483f
+  hash: md5
+$ md5sum data/transactions.csv          (ce qui est reellement sur le disque)
+21e203794a21e494f757ce4d886c6265 *data/transactions.csv
+$ dvc status data/transactions.csv.dvc
+data\transactions.csv.dvc:
+	changed outs:
+		not in cache:       data\transactions.csv
+
+$ dvc pull data/transactions.csv.dvc   (= dvc checkout, avec recuperation depuis C:\dvcstore)
+M       data\transactions.csv
+1 file fetched and 1 file modified
+$ md5sum data/transactions.csv
+cf9f6f86c141e7df32c61715c493483f *data/transactions.csv
+$ git checkout master -- data/transactions.csv.dvc ; dvc checkout   (retour a la v2)
+M       data\transactions.csv
+21e203794a21e494f757ce4d886c6265 *data/transactions.csv

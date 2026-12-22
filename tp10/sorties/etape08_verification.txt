@@ -1,0 +1,9 @@
+> python appel.py GET https://127.0.0.1:8443/health
+200 OK
+{"statut":"ok","modele_charge":true}
+> python appel.py POST https://127.0.0.1:8443/v1/predict --cle $CLE
+200 OK
+{"fraude":true,"probabilite":0.6738,"version_modele":"1.0.0","id_requete":"ba95e74b"}
+> python appel.py POST http://127.0.0.1:8001/v1/predict --cle admin
+200 OK
+{"fraude":true,"probabilite":0.6738}

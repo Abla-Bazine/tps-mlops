@@ -1,0 +1,40 @@
+﻿### Etape 2 - contenu du modele packagé (mlartifacts\5\models\m-88a650cb24c9464ab98108b1def2bb26\artifacts)
+conda.yaml                  259 octets
+input_example.json          130 octets
+MLmodel                   1 260 octets
+model.pkl            13 978 419 octets
+python_env.yaml             119 octets
+requirements.txt            121 octets
+serving_input_example.json        370 octets
+
+### MLmodel (30 premieres lignes)
+artifact_path: mlflow-artifacts:/5/models/m-88a650cb24c9464ab98108b1def2bb26/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.11.8
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.9.1
+    skops_trusted_types: null
+is_signature_from_type_hint: false
+mlflow_version: 3.16.1
+model_id: m-88a650cb24c9464ab98108b1def2bb26
+model_size_bytes: 13978919
+model_uuid: m-88a650cb24c9464ab98108b1def2bb26
+prompts: null
+run_id: 0cdda60236fc452bb274f8a64152c08a
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "double", "name": "montant", "required": true}, {"type": "long",

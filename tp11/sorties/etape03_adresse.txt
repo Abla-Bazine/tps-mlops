@@ -1,0 +1,5 @@
+> ipconfig (adresses IPv4)
+10.22.58.111 (Wi-Fi)  192.168.41.1 / 10.10.10.1 (cartes VMware)
+> python appel.py GET http://10.22.58.111:8010/health
+200 OK
+{"statut":"ok","modele_charge":true}

@@ -1,0 +1,18 @@
+Terminal 1 (brouillon) :
+2026-12-04 11:40:41,494 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+2026-12-04 11:41:00,372 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:61294 - "POST /v1/predict HTTP/1.1" 200 OK
+
+Terminal 2 (version securisee) :
+2026-12-04 11:40:40,283 INFO prediction id=ba95e74b version=1.0.0 proba=0.6738 duree_ms=396.9
+INFO:     127.0.0.1:59558 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:59580 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:55869 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+
+Comptage dans le journal de la version securisee :
+  HTTP 200 : 56
+  HTTP 401 : 14
+  HTTP 422 : 7
+  HTTP 429 : 49
+  lignes contenant la cle d'API : 0
+  lignes 'cle=admin' dans le journal du brouillon : 110

@@ -1,0 +1,21 @@
+> docker run -d --name mauvais -p 8081:8000 fraude-api:mauvais
+921337fd49c4
+> docker run -d --name securisee -p 8082:8000 --env-file .env fraude-api:securisee
+8f50fc0c13b1
+> python appel.py POST http://127.0.0.1:8082/v1/predict --cle $CLE
+200 OK
+{"fraude":true,"probabilite":0.6738,"version_modele":"1.0.0","id_requete":"a50c9ec4"}
+> docker exec mauvais whoami
+root
+> docker exec mauvais touch models/modele_pirate.pkl
+> docker exec mauvais ls -l models
+total 7956
+-rwxr-xr-x 1 root root 8145241 Nov 25 13:01 model.pkl
+-rw-r--r-- 1 root root       0 Dec  4 10:58 modele_pirate.pkl
+> docker exec securisee whoami
+app
+> docker exec securisee touch models/modele_pirate.pkl
+touch: cannot touch 'models/modele_pirate.pkl': Permission denied
+> docker exec securisee ls -l models
+total 7956
+-rwxr-xr-x 1 root root 8145241 Nov 25 13:01 model.pkl

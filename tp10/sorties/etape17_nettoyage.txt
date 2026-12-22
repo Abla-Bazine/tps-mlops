@@ -1,0 +1,5 @@
+> docker rm -f mauvais securisee
+mauvais
+securisee
+> docker rmi fraude-api:mauvais
+Untagged: fraude-api:mauvais

@@ -1,0 +1,44 @@
+### Etape 6 - 1er dvc repro (rien en cache chez le collegue : les trois etapes s executent)
+$ dvc repro
+'data\transactions.csv.dvc' didn't change, skipping
+Running stage 'preparer':
+> python src/preparer.py
+preparation : 3750 lignes train / 1250 lignes test
+Updating lock file 'dvc.lock'
+Running stage 'entrainer':
+> python src/entrainer.py
+entrainement : modele ecrit dans models/model.pkl
+Updating lock file 'dvc.lock'
+Running stage 'evaluer':
+> python src/evaluer.py
+evaluation : {'f1': 0.8593, 'precision': 0.876, 'recall': 0.8433}
+Updating lock file 'dvc.lock'
+	dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+
+### 2e dvc repro consecutif (rien n a change : tout vient du cache)
+$ dvc repro
+'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' didn't change, skipping
+Stage 'evaluer' didn't change, skipping
+Data and pipelines are up to date.
+
+### Un seul hyperparametre modifie : max_depth 20 -> 6
+  max_depth: 6 # profondeur maximale
+$ dvc repro
+'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Running stage 'entrainer':
+> python src/entrainer.py
+entrainement : modele ecrit dans models/model.pkl
+Updating lock file 'dvc.lock'
+Running stage 'evaluer':
+> python src/evaluer.py
+evaluation : {'f1': 0.8293, 'precision': 0.9107, 'recall': 0.7612}
+Updating lock file 'dvc.lock'
+	dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+$ dvc metrics show
+Path                  f1      precision    recall
+reports\metrics.json  0.8293  0.9107       0.7612

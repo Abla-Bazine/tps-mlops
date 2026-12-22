@@ -1,0 +1,20 @@
+Successfully registered model 'fraude'.
+Created version '1' of model 'fraude'.
+Registered model 'fraude' already exists. Creating a new version of this model...
+Created version '2' of model 'fraude'.
+Registered model 'fraude' already exists. Creating a new version of this model...
+Created version '3' of model 'fraude'.
+--- Etape 3 : enregistrer les 3 meilleures executions
+version 1 - F1 0.8669 - rf-500-16
+version 2 - F1 0.8636 - rf-300-12
+version 3 - F1 0.8549 - rf-200-8
+--- Etape 4 : alias
+staging ->  version 2
+production ->  version 1
+--- Etape 5 (1er essai, exemple de l enonce avec montant = 8500 entier)
+MlflowException: Failed to enforce schema ... Incompatible input types for column montant. Can not safely convert int64 to float64.
+--- Etape 5 : retour arriere (montant envoye en decimal : 8500.0)
+production -> v2, servi : [1]
+production -> v1 (retour arriere), servi : [1]
+staging ->  version 2
+production ->  version 1

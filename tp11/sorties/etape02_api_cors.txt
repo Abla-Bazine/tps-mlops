@@ -1,0 +1,15 @@
+Terminal 1 :
+..\..\.venv\Scripts\python.exe : INFO:     Loading environment from '.env'
+2026-12-11 09:40:47,773 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082']
+INFO:     Uvicorn running on http://0.0.0.0:8010 (Press CTRL+C to quit)
+
+> python appel.py GET http://127.0.0.1:8010/health
+200 OK
+{"statut":"ok","modele_charge":true}
+> python appel.py POST http://127.0.0.1:8010/v1/predict --cle cle-app-mobile-tp11
+200 OK
+{"fraude":true,"probabilite":0.6738,"version_modele":"1.0.0","id_requete":"e0b34afc"}
+> python verifier_cors.py
+http://localhost:8081    -> 200  autorisee
+http://localhost:8082    -> 200  autorisee
+http://localhost:9999    -> 400  REFUSEE

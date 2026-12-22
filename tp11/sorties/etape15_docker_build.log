@@ -1,0 +1,70 @@
+﻿docker : #0 building with "desktop-linux" instance using docker driver
+Au caractère Ligne:1 : 361
++ ... projet\api; docker build -t fraude-api:tp11 . *> ..\sorties\etape15_d ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 452B 0.4s done
+#1 DONE 1.4s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context:
+#3 transferring context: 121B 0.1s done
+#3 DONE 0.3s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/7] FROM 
+docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+#5 resolve docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+#5 resolve docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b 
+0.2s done
+#5 DONE 0.3s
+
+#4 [internal] load build context
+#4 transferring context: 4.56MB 4.6s
+#4 transferring context: 8.15MB 8.6s done
+#4 DONE 8.9s
+
+#6 [2/7] WORKDIR /app
+#6 CACHED
+
+#7 [3/7] COPY requirements.txt .
+#7 CACHED
+
+#8 [4/7] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [5/7] COPY api/ ./api/
+#9 DONE 0.9s
+
+#10 [6/7] COPY models/ ./models/
+#10 DONE 0.7s
+
+#11 [7/7] RUN useradd --create-home app
+#11 DONE 4.3s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 2.5s done
+#12 exporting manifest sha256:b0ff18688138e57bfa53c1d691018bb9985bf983414f936b67c289d06779ae57
+#12 exporting manifest sha256:b0ff18688138e57bfa53c1d691018bb9985bf983414f936b67c289d06779ae57 0.2s done
+#12 exporting config sha256:ab7039352ac4f4329037872a0d8af2733bc597132d0ad15dea3a23fe74adec7a
+#12 exporting config sha256:ab7039352ac4f4329037872a0d8af2733bc597132d0ad15dea3a23fe74adec7a 0.1s done
+#12 exporting attestation manifest sha256:766eab852214bb33a6bd05eaa53497dca0c6ed19a6c2a78c1ca4c41241e9fe6b
+#12 exporting attestation manifest sha256:766eab852214bb33a6bd05eaa53497dca0c6ed19a6c2a78c1ca4c41241e9fe6b 0.1s done
+#12 exporting manifest list sha256:ba6ab1d43fe52b7e76c888ac2049d663a870db9812f3e480b982fd9b64da427a
+#12 exporting manifest list sha256:ba6ab1d43fe52b7e76c888ac2049d663a870db9812f3e480b982fd9b64da427a 0.2s done
+#12 naming to docker.io/library/fraude-api:tp11
+#12 naming to docker.io/library/fraude-api:tp11 0.0s done
+#12 unpacking to docker.io/library/fraude-api:tp11
+#12 unpacking to docker.io/library/fraude-api:tp11 0.9s done
+#12 DONE 4.5s

@@ -1,0 +1,14 @@
+$ git clone <projet> collegue   (clone partiel : fichiers du pipeline seulement)
+$ ls data
+transactions.csv.dvc
+$ dvc pull data/transactions.csv.dvc
+A       data\transactions.csv
+1 file fetched and 1 file added
+$ taille et empreinte MD5 chez le collegue
+86374 octets
+21e203794a21e494f757ce4d886c6265 *data/transactions.csv
+$ empreinte MD5 sur le poste d origine
+21e203794a21e494f757ce4d886c6265 *C:/Users/pc/Desktop/tp-mlops/data/transactions.csv
+$ empreinte enregistree dans data/transactions.csv.dvc
+- md5: 21e203794a21e494f757ce4d886c6265
+  hash: md5

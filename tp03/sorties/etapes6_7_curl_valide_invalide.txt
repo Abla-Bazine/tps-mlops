@@ -1,0 +1,9 @@
+### Etape 6 - appel valide (curl)
+$ curl -s -X POST http://127.0.0.1:8000/invocations -H 'Content-Type: application/json' -d '{"dataframe_records": [{"montant": 8500.0, "anciennete": 3, "freq_24h": 9, "nuit": 1}]}'
+{"predictions": [1]}
+HTTP 200
+
+### Etape 7 - appel invalide : colonne nuit absente, colonne inconnue heure
+$ curl -s -X POST http://127.0.0.1:8000/invocations -H 'Content-Type: application/json' -d '{"dataframe_records": [{"montant": 8500.0, "anciennete": 3, "freq_24h": 9, "heure": 2}]}'
+{"error_code": "INVALID_PARAMETER_VALUE", "message": "Failed to predict data '   montant  anciennete  freq_24h  heure\n0   8500.0           3         9      2'. \nError: Failed to enforce schema of data '   montant  anciennete  freq_24h  heure\n0   8500.0           3         9      2' with schema '['montant': double (required), 'anciennete': long (required), 'freq_24h': long (required), 'nuit': long (required)]'. Error: Model is missing inputs ['nuit']. Note that there were extra inputs: ['heure'].", "sqlstate": "KAM01", "error_class": "SCHEMA_ENFORCEMENT_FAILED"}
+HTTP 400

@@ -1,0 +1,85 @@
+{
+  "feature_importance": [
+    [
+      "montant",
+      0.275
+    ],
+    [
+      "nuit",
+      0.094
+    ],
+    [
+      "freq_24h",
+      0.083
+    ],
+    [
+      "anciennete",
+      0.058
+    ]
+  ],
+  "feature_importance_score": "AUC",
+  "explain_model_mean_abs": [
+    [
+      "montant",
+      0.116
+    ],
+    [
+      "anciennete",
+      0.065
+    ],
+    [
+      "freq_24h",
+      0.06
+    ],
+    [
+      "nuit=1",
+      0.034
+    ],
+    [
+      "nuit=0",
+      0.032
+    ]
+  ],
+  "ice_montant_moyenne_centree": [
+    [
+      36.8,
+      0.0
+    ],
+    [
+      274.4,
+      0.006
+    ],
+    [
+      500.0,
+      0.037
+    ],
+    [
+      947.7,
+      0.073
+    ],
+    [
+      1960.1,
+      0.186
+    ],
+    [
+      20489.8,
+      0.811
+    ]
+  ],
+  "explain_prediction": {
+    "widget": [
+      "Model prediction: 0.78",
+      "Base value: 0.11"
+    ],
+    "prediction_classe_1": 0.7783,
+    "valeur_de_base_classe_1": 0.1072,
+    "contributions": {
+      "montant": 0.2508,
+      "anciennete": 0.1149,
+      "freq_24h": 0.0163,
+      "nuit=0": 0.1289,
+      "nuit=1": 0.1601
+    },
+    "somme_contributions": 0.671
+  }
+}

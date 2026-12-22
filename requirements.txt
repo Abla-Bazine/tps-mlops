@@ -1,0 +1,45 @@
+# Environnement Python des TP 1 a 10 (Python 3.11.8, Windows), versions exactes du poste de travail.
+# Installation : python -m venv .venv ; .venv\Scripts\activate ; pip install -r requirements.txt
+# Les API des TP 9, 10 et 11 ont leur propre requirements.txt (images Docker).
+
+# Suivi, registre et pipeline (TP 1 a 4)
+mlflow==3.16.1
+dvc==3.67.1
+PyYAML==6.0.3
+skops==0.16.0
+cloudpickle==3.1.2
+
+# Donnees et modeles
+scikit-learn==1.9.1
+pandas==3.0.6
+numpy==2.4.6
+matplotlib==3.11.2
+joblib==1.6.0
+
+# AutoML (TP 5 et 6) ; H2O demande aussi Java et le serveur h2o.jar de la meme version
+flaml==2.7.0
+lightgbm==4.7.0
+xgboost==2.1.4
+h2o==3.46.0.12
+
+# Orchestration (TP 7) ; Node-RED s'installe a part (Node.js)
+prefect==3.9.2
+
+# Explicabilite et equite (TP 8)
+shap==0.51.0
+lime==0.2.0.1
+interpret-core==0.7.8
+fairlearn==0.15.0
+
+# API et applications (TP 10 et 11)
+fastapi==0.141.1
+uvicorn==0.54.0
+pydantic==2.13.5
+requests==2.34.2
+httpx==0.28.1
+flask==3.1.3
+django==5.2.20
+pytest==9.2.0
+
+# Outils graphiques installes a part : Orange 3 (TP 5 et 8), KNIME Analytics Platform (TP 5),
+# Docker Desktop et kind (TP 9 et 11), Node.js + Expo (TP 11), Flutter (TP 11).

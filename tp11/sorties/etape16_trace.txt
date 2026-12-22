@@ -1,0 +1,17 @@
+Application mobile : Fraude probable - Probabilite : 0.6738 - modele 1.0.0 - ref. dccc8197
+Site Django        : Fraude probable : probabilite 0,6738 - modele 1.0.0, reference cd1107cc
+
+> docker logs fraude-tp11
+2026-12-11 08:59:52,557 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082']
+INFO:     172.17.0.1:59564 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:60240 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:57042 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:57042 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35364 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-12-11 08:59:56,307 INFO prediction id=44f78d82 version=1.0.0 proba=0.6738 duree_ms=179.1
+2026-12-11 09:00:24,966 INFO prediction id=dccc8197 version=1.0.0 proba=0.6738 duree_ms=799.7
+2026-12-11 09:00:31,704 INFO prediction id=cd1107cc version=1.0.0 proba=0.6738 duree_ms=106.5

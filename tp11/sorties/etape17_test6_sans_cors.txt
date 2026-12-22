@@ -1,0 +1,23 @@
+> docker rm -f fraude-tp11
+fraude-tp11
+> docker run -d --name sans-cors -p 8010:8000 -e API_KEY=cle-app-mobile-tp11 fraude-api:tp11
+5cd51ccc7c3b
+> verification dans l'application (navigateur, http://localhost:8081)
+ecran : Pas de connexion au service.
+console du navigateur : Access to fetch at 'http://localhost:8010/v1/predict' from origin 'http://localhost:8081' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+console du navigateur : Failed to load resource: net::ERR_FAILED
+captures enregistrees pour mobile_test6
+> python verifier_cors.py
+http://localhost:8081    -> 400  REFUSEE
+http://localhost:8082    -> 400  REFUSEE
+http://localhost:9999    -> 400  REFUSEE
+> docker logs sans-cors
+INFO:     172.17.0.1:37854 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+INFO:     172.17.0.1:32946 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+INFO:     172.17.0.1:32958 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+INFO:     172.17.0.1:32970 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+2026-12-11 09:02:58,289 INFO origines web autorisees (CORS) : AUCUNE
+> docker rm -f sans-cors
+sans-cors
+> docker run -d --name fraude-tp11 -p 8010:8000 --env-file .env fraude-api:tp11
+a40150373395

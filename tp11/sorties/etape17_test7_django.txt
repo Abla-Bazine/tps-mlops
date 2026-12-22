@@ -1,0 +1,3 @@
+﻿Django, montant -5 :
+(-5, 30, 4, nuit) -> HTTP 200 : Assurez-vous que cette valeur est supérieure ou égale à 0.01.
+lignes du journal du conteneur avant : 6, apres : 6 (aucune ligne ajoutee : l'API n'a pas ete appelee)

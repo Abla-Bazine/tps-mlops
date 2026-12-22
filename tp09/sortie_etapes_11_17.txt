@@ -1,0 +1,112 @@
+# TP 9 - Sorties Kubernetes, etapes 11 a 17 (25/11/2026, cluster kind tp-mlops)
+
+## Etape 11 - cluster
+$ kind create cluster --name tp-mlops
+ ✓ Ensuring node image (kindest/node:v1.37.0)
+ ✓ Preparing nodes
+ ✓ Writing configuration
+ ✓ Starting control-plane
+ ✓ Installing CNI
+ ✓ Installing StorageClass
+Set kubectl context to "kind-tp-mlops"
+
+$ kubectl get nodes
+NAME                     STATUS   ROLES           AGE   VERSION
+tp-mlops-control-plane   Ready    control-plane   25s   v1.37.0
+
+## Etape 12 - image chargee dans le cluster
+$ kind load docker-image fraude-api:1.0 --name tp-mlops
+Image: "fraude-api:1.0" with ID "sha256:490795581ffc..." not yet present on node "tp-mlops-control-plane", loading...
+
+## Etape 13 - Deployment et Service
+$ kubectl apply -f k8s/
+deployment.apps/fraude-api created
+service/fraude-api created
+$ kubectl rollout status deployment/fraude-api
+Waiting for deployment "fraude-api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "fraude-api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "fraude-api" successfully rolled out
+$ kubectl get deployments,services,pods
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/fraude-api   2/2     2            2           24s
+
+NAME                 TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+service/fraude-api   ClusterIP   10.96.83.102   <none>        80/TCP    24s
+service/kubernetes   ClusterIP   10.96.0.1      <none>        443/TCP   98s
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/fraude-api-7b597b698c-6ljtz   1/1     Running   0          24s
+pod/fraude-api-7b597b698c-qkft2   1/1     Running   0          24s
+
+$ kubectl describe pod fraude-api-7b597b698c-6ljtz   (Events)
+  Normal   Scheduled  24s                default-scheduler  Successfully assigned default/fraude-api-7b597b698c-6ljtz to tp-mlops-control-plane
+  Normal   Pulled     23s                kubelet            Container image "fraude-api:1.0" already present on machine
+  Normal   Created    23s                kubelet            Container created
+  Normal   Started    23s                kubelet            Container started
+  Warning  Unhealthy  11s (x4 over 23s)  kubelet            Readiness probe failed: Get "http://10.244.0.6:8000/health": dial tcp 10.244.0.6:8000: connect: connection refused
+
+$ kubectl logs fraude-api-7b597b698c-6ljtz
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     10.244.0.1:56048 - "GET /health HTTP/1.1" 200 OK
+
+## Etape 14 - appel du service (kubectl port-forward service/fraude-api 8080:80)
+$ curl localhost:8080/health
+{"statut":"ok","version":"1.0","hote":"fraude-api-7b597b698c-6ljtz"}
+$ curl -X POST localhost:8080/predict -d '{"montant": 1800, "anciennete": 30, "freq_24h": 4, "nuit": 1}'
+{"fraude":true,"probabilite":0.6738,"version":"1.0","hote":"fraude-api-7b597b698c-6ljtz"}
+
+## Etape 15 - repartition (client, 10 s)
+14:20:25 {'v1.0': 18} pods: 2 erreurs: 0
+14:20:27 {'v1.0': 17} pods: 2 erreurs: 0
+14:20:29 {'v1.0': 19} pods: 2 erreurs: 0
+14:20:31 {'v1.0': 17} pods: 2 erreurs: 0
+14:20:33 {'v1.0': 19} pods: 2 erreurs: 0
+reponses par pod : {'fraude-api-7b597b698c-qkft2': 44, 'fraude-api-7b597b698c-6ljtz': 46}
+
+## Etape 16 - montee a 4 pods
+$ kubectl scale deployment fraude-api --replicas=4
+deployment.apps/fraude-api scaled
+$ kubectl get pods
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-6ljtz   1/1     Running   0          59s
+fraude-api-7b597b698c-mdmnz   0/1     Running   0          2s
+fraude-api-7b597b698c-qkft2   1/1     Running   0          59s
+fraude-api-7b597b698c-zq2zc   0/1     Running   0          2s
+$ kubectl get pods   # quelques secondes plus tard
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-6ljtz   1/1     Running   0          79s
+fraude-api-7b597b698c-mdmnz   1/1     Running   0          22s
+fraude-api-7b597b698c-qkft2   1/1     Running   0          79s
+fraude-api-7b597b698c-zq2zc   1/1     Running   0          22s
+client, 6 s :
+14:21:08 {'v1.0': 14} pods: 4 erreurs: 0
+14:21:10 {'v1.0': 13} pods: 4 erreurs: 0
+14:21:12 {'v1.0': 18} pods: 4 erreurs: 0
+reponses par pod : {'fraude-api-7b597b698c-qkft2': 9, 'fraude-api-7b597b698c-6ljtz': 12, 'fraude-api-7b597b698c-zq2zc': 14, 'fraude-api-7b597b698c-mdmnz': 10}
+
+## Etape 17 - auto-reparation
+$ kubectl get pods   # avant
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-6ljtz   1/1     Running   0          90s
+fraude-api-7b597b698c-mdmnz   1/1     Running   0          33s
+fraude-api-7b597b698c-qkft2   1/1     Running   0          90s
+fraude-api-7b597b698c-zq2zc   1/1     Running   0          33s
+$ kubectl delete pod fraude-api-7b597b698c-6ljtz
+pod "fraude-api-7b597b698c-6ljtz" deleted from default namespace
+$ kubectl get pods   # juste apres
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-mdmnz   1/1     Running   0          44s
+fraude-api-7b597b698c-qkft2   1/1     Running   0          101s
+fraude-api-7b597b698c-rkszr   0/1     Running   0          11s
+fraude-api-7b597b698c-zq2zc   1/1     Running   0          44s
+$ kubectl get pods   # quelques secondes plus tard
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-mdmnz   1/1     Running   0          56s
+fraude-api-7b597b698c-qkft2   1/1     Running   0          113s
+fraude-api-7b597b698c-rkszr   1/1     Running   0          23s
+fraude-api-7b597b698c-zq2zc   1/1     Running   0          56s
+$ kubectl scale deployment fraude-api --replicas=2
+deployment.apps/fraude-api scaled

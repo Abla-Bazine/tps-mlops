@@ -1,0 +1,16 @@
+1 processus :
+> python tests/charge.py http://127.0.0.1:8010/v1/predict 400 20
+400 requetes, 20 clients : 8 req/s, mediane 2478.9 ms, p95 4040.1 ms
+
+2 processus :
+> python tests/charge.py http://127.0.0.1:8010/v1/predict 400 20
+400 requetes, 20 clients : 17 req/s, mediane 985.6 ms, p95 2517.5 ms
+
+Terminal 1 :
+INFO:     Started parent process [17296]
+INFO:     Started server process [12072]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Started server process [1824]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
